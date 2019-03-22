@@ -87,6 +87,8 @@ db_serv-[1-2]:logic_serv-[1;2-3]
 ```
  
 ### 各项说明
+* **注释**:  
+以#起始行为注释行  
 * **【BRIDGE_USER】**:   
 部署proc_bridge系统所使用的用户  [必需]  
 * **【BRIDGE_DIR】**:    
@@ -98,4 +100,28 @@ db_serv-[1-2]:logic_serv-[1;2-3]
 * **【DEFAULT_SEND_SIZE】**:
 默认的lower进程(carrier)与upper进程(业务进程)之间缓冲区的发送通道长度，该长度以最大包长的个数来定义。最大包长度见源文件proc_bridge_base.h:BRIDGE_PACKAGE_DATA_LEN,目前为100K。 [必需] 
 * **【DEFAULT_RECV_SIZE】**:
-默认的lower进程(carrier)与upper进程(业务进程)之间缓冲区的接收通道长度，该长度以最大包长的个数来定义。最大包长度见源文件proc_bridge_base.h:BRIDGE_PACKAGE_DATA_LEN,目前为100K。 [必需]
+默认的lower进程(carrier)与upper进程(业务进程)之间缓冲区的接收通道长度，该长度以最大包长的个数来定义。最大包长度见源文件proc_bridge_base.h:BRIDGE_PACKAGE_DATA_LEN,目前为100K。 [必需]  
+* **【PROC】**:  
+定义系统里参与通信的每一个 **_节点_**。 格式如下:  
+进程名 = 全局ID : IP : PORT : SEND_SIZE : RECV_SIZE 
+即：_<proc_name> = <proc_id>:<ip>:<port>:<send_size>:<recv_size>_  
+  * _proc_name_: 解释如前所述，对upper业务进程的功能进行说明，配置文件内唯一，指代该通信节点名
+  * _proc_id_: 全局唯一ID,指代该通信节点的全局id
+  * _IP_: 该节点部署所在的机器IP
+  * _PROT_: 该节点在部署机器上使用的端口号。(实际为lower进程使用，不为业务进程使用，且业务进程不应与其冲突)  
+  * _SEND_SIZE_: 该节点中lower进程与upper进程之间缓冲区的发送通道长度，其单位与DEFAULT_SEND_SIE一样，代表最大包长的数目。如果不指定或<=0，使用DEFAULT_SEND_SIZE
+  * _RECV_SIZE_: 该节点中lower进程与upper进程之间缓冲区的接收通道长度，其单位与DEFAULT_RECV_SIE一样，代表最大包长的数目。如果不指定或<=0，使用DEFAULT_RECV_SIZE
+
+* **【CHANNEL】**:
+定义每一个节点的发送目标。格式如下：
+本节点:目标节点1,目标节点2,...  
+即 _<my_proc_name>:<target_proc_name1>,<target_proc_name2>,..._ 出现的proc_name都必须在前面的【proc】配置项里定义。  
+**为了配置方便，如果节点名由前缀+数字(prefix+number)构成，则可以使用以下规则**:
+  * _prefix[A]_: 代表节点名prefixA  
+  * _prefix[A-B]_: 代表节点prefixA直到节点prefixB 注意数字A应小于B  
+  * _prefix[A;B]_: 代表节点prefixA和节点prefixB
+  * _prefix[A-B;C]_: 代表节点prefixA直到prefixB和节点prefixC  
+如配置所示:```logic_serv-[1-3]:conn_serv-[1-3],db_serv-[1;2]```    
+表示logic_serv-1,logic_serv-2,logic_serv-3每个节点都配置发送通道到节点conn_serv-1,conn_serv-2,conn_serv-3和db_serv-1,db_serv-2
+
+
