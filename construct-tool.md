@@ -145,15 +145,15 @@ create_cfg success!
 version:2
 ---------[Pushing Cfg <db_serv-1>]------------
 PUSHING <<db_serv-1[cfg_template:1901] <127.0.0.1:10070>>...
-./deploy_proc.sh db_serv-1 1901 127.0.0.1 10070 soullei /home/soullei/proc_bridge/cfg_template 2 0 0 cfg_template
+./deploy_proc.sh db_serv-1 1901 127.0.0.1 10070 nmsoccer/home/nmsoccer/proc_bridge/cfg_template 2 0 0 cfg_template
 try to update cfg_template:db_serv-1 carrier.cfg
-copy ./cfg/db_serv-1/carrier.cfg to /home/soullei/proc_bridge/cfg_template/db_serv-1 success!
+copy ./cfg/db_serv-1/carrier.cfg to /home/nmsoccer/proc_bridge/cfg_template/db_serv-1 success!
  
 [nmsoccer@xx cfg_template]$ python ./bridge_build.py -R db_serv-1
 version:2
 ---------[Reload Cfg <db_serv-1>]------------
 RELOAD CFG <<db_serv-1[cfg_template:1901] <127.0.0.1:10070>>...
-./deploy_proc.sh db_serv-1 1901 127.0.0.1 10070 soullei /home/soullei/proc_bridge/cfg_template 3 0 0 cfg_template
+./deploy_proc.sh db_serv-1 1901 127.0.0.1 10070 nmsoccer/home/nmsocer/proc_bridge/cfg_template 3 0 0 cfg_template
 try to reload cfg of cfg_template:db_serv-1
 reload to 144062
 reload finish
