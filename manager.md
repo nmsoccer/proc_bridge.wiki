@@ -74,23 +74,28 @@ STAT logic_serv-1
 ==========================
 ----------[1]----------
 <FLAG>               valid
-<UPDATE>             2019-03-26 21:58:10
+<UPDATE>             2019-03-26 22:17:56
 <PROC>               logic_serv-1:1601
 <ADDR>               127.0.0.1:10083
 <MY-CONNECT>         connected
 <RUN>
-*started:2019-03-26 21:39:28
+*started:2019-03-26 22:14:56
+*reload config file:2019-03-26 22:17:54 result:success
+*ERROR:upper process may not run:2019-03-26 22:17:56
 <CONNECT>
-*WARNING:still in connecting to <db_serv-1:1901>[127.0.0.1:10070]:2019-03-26 21:58:10
+*WARNING:still in connecting to <db_serv-1:1901>[127.0.0.1:10070]:2019-03-26 22:17:55
 <BRIDGE>
-*updated on:2019-03-26 21:58:08
+*updated on:2019-03-26 22:17:52
        size       head       tail       opted      opting     max_size   min_size   ave_size   dropped    latest_drop          reseted    latest_reset         
 
->>SEND 5121050    0          0          0          0          0          0          0          0          -                    129        2019-03-26 21:58:06 
->>RECV 5121050    0          0          0          0          0          0          0          0          -                    1          2019-03-26 21:51:15 
+>>SEND 5121050    0          0          0          0          0          0          0          0          -                    47         2019-03-26 22:17:51 
+>>RECV 5121050    0          0          0          0          0          0          0          0          -                    1          2019-03-26 22:15:48
 
 ```
 这里详细介绍一下STAT的各个监控内容:
-1) FLAG:表明节点是否有效节点。一般是valid.在重载配置时，如果节点不在新的配置当中，则节点如果删除失败，则会标记为失效
-2) UPDATE:节点上次上报的状态时间。因为节点是定期大概为10秒上报一次状态，所以这里是最近一次的上报时间
-3) PROC: 该节点的<proc_name>和<proc_id>
+1) <FLAG>:表明节点是否有效节点。一般是valid.在重载配置时，如果节点不在新的配置当中，则节点如果删除失败，则会标记为失效
+2) <UPDATE>:节点上次上报的状态时间。因为节点是定期大概为10秒上报一次状态，所以这里是最近一次的上报时间
+3) <PROC>: 该节点的proc_name和proc_id
+4) <ADDR>: 该节点运行的地址 ip和port
+5) <MY-CONNECT>: 该manager到节点的链接状态.[connected]或者[connecting]
+6) <RUN>: 记录节点拉起的时间，最近一次重载配置的时间和结果，还有关闭的时间(如果被停掉的话)。同时可以在一定程度上监控upper业务进程的运行状态，如果业务进程没有attach到，则同时会给出错误提示
