@@ -1,5 +1,5 @@
 # 构建工具
-构建工具位于carrier/bridge_build.py  
+构建工具位于carrier/tools/bridge_build.py  
 
 ### 环境依赖
 构建脚本依赖于python.支持python2.x或python3.x  
