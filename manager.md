@@ -258,3 +258,69 @@ ROUTE logic_serv-1 conn_serv-3
 
 <<conn_serv-3                      4          0          17         5          9          0          -                    4294967295 -                    46         0          0          0 
 ```  
+* **【LOG-DEGREE】 <proc_name>[\*]** 
+该命令用来动态调整节点<proc_name>[\*]的日志粒度，以监控一些性能问题。这里的<proc_name>允许使用简单的后缀通配符，比如db_serv\*代表所有db_serv起始的节点。如果使用LOG-DEGREE *则调整所有节点的日志粒度  
+    * 0: 按秒打印(默认粒度)
+    * 1: 按毫秒打印
+    * 2: 按微秒打印
+    * 3: 按纳秒打印
+```
+LOG-DEGREE logic_serv-1 2
+==========================
+【LOG-DEGREE logic_serv-1 2】
+==========================
+OK
+
+按照微秒打印日志，查看如下：
+[2019-04-19 16:54:12 debug] read_client_socket recv an pack! value:7429 pack_len:7435 pos:7435 tail:7435. src:1 dest:1601 pkg_type:2
+[2019-04-19 16:54:12  info] <recv_inner_proto> proto:7 src:1 ts:1555664052936
+[2019-04-19 16:54:12  info] <recv_inner_proto_req> proto:7 src:1 ts:1555664052936
+[2019-04-19 16:54:12 debug] <proc_id2_target> fetch hash success! proc_id:1
+*[2019-04-19 16:54:12  info] <recv_inner_proto_req> chg-log-degree from [__carrier_manager__-0:1] , new-degree:2*
+[2019-04-19 16:54:12:936846 debug] <send_inner_proto> success! proto:8 ret:0
+[2019-04-19 16:54:13:839231  info] <connect_to_remote> connect to proc:1901,16[127.0.0.1:10070] in progress
+[2019-04-19 16:54:13:839268  info] <insert_hash_map> [target] success! type:1 value:16 refer:0xEFE4B0
+[2019-04-19 16:54:13:839285  info] handle_connecting_fd. connecting fd:16 readable and writable.[127.0.0.1:10070].
+[2019-04-19 16:54:13:839299 error] err:Connection refused
+[2019-04-19 16:54:13:839309 error] handle_connecting_fd.connecting fd:16 readable and writable. re-connect to [127.0.0.1:10070] wrong.
+[2019-04-19 16:54:13:839321  info] <del_from_hash_map> [target] success! type:1 value:16 rest_count:13
+[2019-04-19 16:54:13:839340  info] <close_target_fd> close target success! fd:16 proc[db_serv-1:1901] addr:<127.0.0.1:10070>
+```
+* **【LOG-LEVEL】 <proc_name>[\*]** 
+该命令用来动态调整节点<proc_name>[\*]的日志等级，以打印不同级别的日志。这里的<proc_name>允许使用简单的后缀通配符，比如db_serv\*代表所有db_serv起始的节点。如果使用LOG-LEVEL *则调整所有节点的日志级别。_日志级别verbose<debug<info<err<fatal_  
+    * 0: 打印info等级日志(默认等级)
+    * 1: 打印verbose等级日志
+    * 2: 打印debug等级日志
+    * 3: 打印err等级日志
+```
+LOG-LEVEL logic_serv-1 3
+==========================
+【LOG-LEVEL logic_serv-1 3】
+==========================
+OK
+调节日志级别到err级
+
+效果如下：
+[2019-04-19 17:01:10  info] <del_from_hash_map> [target] success! type:1 value:16 rest_count:13
+[2019-04-19 17:01:10  info] <close_target_fd> close target success! fd:16 proc[db_serv-1:1901] addr:<127.0.0.1:10070>
+[2019-04-19 17:01:10  info] <fd_2_client> fetch hash not valid try to search in-line! fd:16
+[2019-04-19 17:01:10 error] read_client_socket can not find fd:16
+[2019-04-19 17:01:13  info] <fd_2_target> fetch hash not valid try to search in-line! fd:2
+[2019-04-19 17:01:13 debug] read_client_socket recv an pack! value:7429 pack_len:7435 pos:7435 tail:7435. src:1 dest:1601 pkg_type:2
+[2019-04-19 17:01:13  info] <recv_inner_proto> proto:9 src:1 ts:1555664473212
+[2019-04-19 17:01:13  info] <recv_inner_proto_req> proto:9 src:1 ts:1555664473212
+[2019-04-19 17:01:13 debug] <proc_id2_target> fetch hash success! proc_id:1
+*[2019-04-19 17:01:13  info] <recv_inner_proto_req> chg-log-level from [__carrier_manager__-0:1] , new-level:3*
+[2019-04-19 17:01:14 error] err:Connection refused
+[2019-04-19 17:01:14 error] handle_connecting_fd.connecting fd:16 readable and writable. re-connect to [127.0.0.1:10070] wrong.
+[2019-04-19 17:01:14 error] read_client_socket can not find fd:16
+[2019-04-19 17:01:17 error] err:Connection refused
+[2019-04-19 17:01:17 error] handle_connecting_fd.connecting fd:16 readable and writable. re-connect to [127.0.0.1:10070] wrong.
+[2019-04-19 17:01:17 error] read_client_socket can not find fd:16
+[2019-04-19 17:01:21 error] err:Connection refused
+[2019-04-19 17:01:21 error] handle_connecting_fd.connecting fd:16 readable and writable. re-connect to [127.0.0.1:10070] wrong.
+[2019-04-19 17:01:21 error] read_client_socket can not find fd:16
+[2019-04-19 17:01:24 error] err:Connection refused
+[2019-04-19 17:01:24 error] handle_connecting_fd.connecting fd:16 readable and writable. re-connect to [127.0.0.1:10070] wrong.
+[2019-04-19 17:01:24 error] read_client_socket can not find fd:16
+```
