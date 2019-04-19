@@ -196,3 +196,65 @@ ROUTE conn_serv-1 logic_serv-1
 
 
 ```
+其中>>代表发射通道(如果存在)； <<代表接收通道(如果存在)  
+_这里都只统计业务包数，系统内部包不纳入统计_
+1. opted: 处理过的包数
+2. opting: 正在处理的包数
+3. max_size: 处理过的最大包长
+4. min_size: 处理过的最小包长
+5. ave_size: 处理过的平均包长
+6. dropped: 丢包数
+7. latest_drop: 最近一次丢包时间
+8. reset: 重置通道(链接)数
+9. latest_rest: 最近一次重置的时间
+8. delay:延迟时间。在发射通道中，该时间代表数据留存于发送缓冲区里的平均时间；在接收通道中，该时间代表包的发送时间到收包的平均时间
+9. buff:通道缓冲区长度。发射通道和接收通道均有暂存的动态缓冲区，用来存储暂时无法发送或者接收到但业务缓冲区满的接收包。发射通道的缓冲区上限为10M，接收缓冲区上限为1M
+10. buffing: 当前缓冲区内缓存的字节
+11. max-buffed: 缓冲区曾到过的最高水位
+
+我们在conn_serv-3和logic_serv-1之间分别拉起两个业务进程收发包，具体请参考demo/echo
+```
+>./tester -i 1601 -N cfg_template -s &
+[1] 74419
+act as a server...
+
+>./tester -i 1893 -t 1601 -N cfg_template -c
+act as a client...
+tt gg
+[server]: tt gg
+
+detfsfst
+[server]: detfsfst
+
+show me the money
+[server]: show me the money
+
+cs is a dog
+[server]: cs is a dog
+
+再执行命令
+ROUTE conn_serv-3 logic_serv-1
+==========================
+【ROUTE conn_serv-3 logic_serv-1】
+==========================
+                                 opted      opting     max_size   min_size   ave_size   dropped    latest_drop          reseted    latest_reset         delay      buff       buffing    max-buffed
+
+-----------------------------------------------------
+>>logic_serv-1                     4          0          17         5          9          0          -                    0          -                    0          204842     0          42        
+
+<<logic_serv-1                     4          0          28         16         20         0          -                    4294967295 -                    49         0          0          0
+
+注意接收链接重置不被纳入统计，所以使用默认值4294967295
+
+作为对照，颠倒一下收发进程
+ROUTE logic_serv-1 conn_serv-3
+==========================
+【ROUTE logic_serv-1 conn_serv-3】
+==========================
+                                 opted      opting     max_size   min_size   ave_size   dropped    latest_drop          reseted    latest_reset         delay      buff       buffing    max-buffed
+
+-----------------------------------------------------
+>>conn_serv-3                      4          0          28         16         20         0          -                    1          2019-04-18 20:53:31  0          204842     0          53        
+
+<<conn_serv-3                      4          0          17         5          9          0          -                    4294967295 -                    46         0          0          0 
+```  
