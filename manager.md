@@ -123,7 +123,7 @@ STAT logic_serv-1
 ==========================
 ----------[1]----------
 <FLAG>               valid
-<UPDATE>             2019-04-18 21:15:59
+<UPDATE>             2019-03-26 22:17:56
 <PROC>               db_serv-1:1901
 <ADDR>               127.0.0.1:10070
 <MY-CONNECT>         [connecting]
@@ -141,3 +141,58 @@ No Result Found!  Please check!
 该命令探查所有conn_serv节点的网络问题，未发现此类节点有网络故障
 
 ``` 
+* **【PROB-SYS】<proc_name>[\*]** 
+该命令用来检视节点<proc_name>[\*]的运行状况。它会筛选出可能有运行问题的节点，同时返回该节点信息。这里的<proc_name>允许使用简单的后缀通配符，比如db_serv\*代表所有db_serv起始的节点。如果使用PROB-CONN *则检视所有节点的运行信息
+```
+PROB-SYS db_serv*
+==========================
+【PROB-SYS db_serv*】
+==========================
+----------[1]----------
+<FLAG>               valid
+<UPDATE>             2019-03-26 22:17:56
+<PROC>               db_serv-2:1902
+<ADDR>               127.0.0.1:10072
+<MY-CONNECT>         connected
+<RUN>
+*started:2019-03-26 20:53:39
+*ERROR:upper process may not run:2019-03-26 22:17:58
+<CONNECT>
+*connect all:2019-03-26 22:18:01
+<BRIDGE>
+       size       head       tail       opted      opting     max_size   min_size   ave_size   dropped    latest_drop          reseted    latest_reset         
+
+>>SEND 5121050    0          0          0          0          0          0          0          0          -                    0          -                   
+>>RECV 5121050    0          0          0          0          0          0          0          0          -                    0  
+----------[2]----------
+<FLAG>               valid
+<UPDATE>             2019-03-26 22:17:59
+<PROC>               db_serv-1:1901
+<ADDR>               127.0.0.1:10070
+<MY-CONNECT>         [connecting]
+<RUN>
+*shut down:2019-03-26 22:14:58
+*ERROR:upper process may not run:2019-03-26 22:17:58
+<CONNECT>
+<BRIDGE>
+
+这里探查db_serv*所有节点的运行状况，返回了两个节点。db_serv-2显示了其业务进程可能未启动；db_serv-1显示了已经关停
+```
+* **【PROB-ANY】<proc_name>[\*]** 
+该命令用来检视节点<proc_name>[\*]的任意错误包括网络和运行问题。它会筛选出可能有问题的节点，同时返回该节点信息。这里的<proc_name>允许使用简单的后缀通配符，比如db_serv\*代表所有db_serv起始的节点。如果使用PROB-CONN *则检视所有节点的错误信息
+
+* **【ROUTE】 <src_proc_name>[\*] <dst_proc_name>[\*]**  
+该命令用来查询源节点到目标节点的通道信息。其中节点名允许使用简单的后缀通配符，比如db_serv\*代表所有db_serv起始的节点。* 代表所有的节点
+```
+ROUTE conn_serv-1 logic_serv-1
+【ROUTE conn_serv-1 logic_serv-1】
+==========================
+                                 opted      opting     max_size   min_size   ave_size   dropped    latest_drop          reseted    latest_reset         delay      buff       buffing    max-buffed
+
+-----------------------------------------------------
+>>logic_serv-1                     0          0          0          0          0          0          -                    0          -                    0          204842     0          0         
+
+<<logic_serv-1                     0          0          0          0          0          0          -                    4294967295 -                    0          0          0          0
+
+
+```
