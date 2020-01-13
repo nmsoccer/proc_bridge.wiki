@@ -16,8 +16,7 @@ Intel(R) Xeon(R) CPU E5-2620 v3 @ 2.40GHz 4核 15G 千兆网卡
 2）进入demo/press/目录  
 3）./build install 拉起carrier进程    
 4）./make_press.sh 生成recver,sender测试进程  
-5）./manager -i 1 -N press 拉起控制端，然后执行命令`LOG-LEVEL sender 3` 和 `LOG-LEVEL recver 3` 将执行进程日志调至err级别,具体请
-参考https://github.com/nmsoccer/proc_bridge/wiki/manager  
+5）./manager -i 1 -N press 拉起控制端，然后执行命令`LOG-LEVEL sender 3` 和 `LOG-LEVEL recver 3` 将执行进程日志调至err级别,具体请参考https://github.com/nmsoccer/proc_bridge/wiki/manager  
 
    
 * 运行
@@ -30,3 +29,6 @@ Intel(R) Xeon(R) CPU E5-2620 v3 @ 2.40GHz 4核 15G 千兆网卡
   * 拉起recver进程: `./sender -P 2048 -f ./data.send`
     * -f:指定数据所发送的文件，需要自己上传，大小等于recver的-S参数
     * -P:指定包长，需要和recver的-P参数一致
+
+* 结果
+  * 保持文件大小不变，我们通过-P参数设置不同的包长，用于测试
