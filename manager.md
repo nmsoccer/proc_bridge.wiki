@@ -276,7 +276,7 @@ OK
 [2019-04-19 16:54:12  info] <recv_inner_proto> proto:7 src:1 ts:1555664052936
 [2019-04-19 16:54:12  info] <recv_inner_proto_req> proto:7 src:1 ts:1555664052936
 [2019-04-19 16:54:12 debug] <proc_id2_target> fetch hash success! proc_id:1
-*[2019-04-19 16:54:12  info] <recv_inner_proto_req> chg-log-degree from [__carrier_manager__-0:1] , new-degree:2*
+* [2019-04-19 16:54:12  info] <recv_inner_proto_req> chg-log-degree from [__carrier_manager__-0:1] , new-degree:2 *
 [2019-04-19 16:54:12:936846 debug] <send_inner_proto> success! proto:8 ret:0
 [2019-04-19 16:54:13:839231  info] <connect_to_remote> connect to proc:1901,16[127.0.0.1:10070] in progress
 [2019-04-19 16:54:13:839268  info] <insert_hash_map> [target] success! type:1 value:16 refer:0xEFE4B0
